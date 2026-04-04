@@ -1,225 +1,213 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html dir="rtl" lang="ar">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="تطبيق محاسب اليوسفي - نظام إدارة المخزون والمبيعات مجاناً">
-    <meta name="keywords" content="محاسب, مخزون, مبيعات, فواتير, برنامج محاسبة">
-    <meta name="author" content="اليوسفي">
-    <title>محاسب اليوسفي - نظام إدارة المخزون والمبيعات</title>
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://YOUR_USERNAME.github.io/YoussefInventory/">
-    <meta property="og:title" content="محاسب اليوسفي">
-    <meta property="og:description" content="تطبيق محاسبي مجاني لإدارة المخزون والمبيعات والفواتير">
-    <meta property="og:image" content="assets/icon.png">
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://YOUR_USERNAME.github.io/YoussefInventory/">
-    <meta property="twitter:title" content="محاسب اليوسفي">
-    <meta property="twitter:description" content="تطبيق محاسبي مجاني لإدارة المخزون والمبيعات والفواتير">
-    <meta property="twitter:image" content="assets/icon.png">
-    
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" type="image/png" href="assets/favicon.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق النسخ الاحتياطي</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            padding: 20px;
+            background: #2196F3;
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        .header h1 { font-size: 24px; margin-bottom: 5px; }
+        .header p { font-size: 12px; opacity: 0.8; }
+        button {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:active { transform: scale(0.98); }
+        .btn-dev { background: #4CAF50; color: white; }
+        .btn-pdf { background: #2196F3; color: white; }
+        .btn-backup { background: #FF9800; color: white; }
+        .btn-restore { background: #9C27B0; color: white; }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .card h3 { color: #2196F3; margin-bottom: 15px; }
+        .dev-info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        .dev-info p { margin: 8px 0; }
+        .hidden { display: none; }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <header>
-            <div class="logo">
-                <img src="assets/icon.png" alt="محاسب اليوسفي" class="app-icon">
-                <h1>محاسب اليوسفي</h1>
-                <p class="subtitle">نظام إدارة المخزون والمبيعات</p>
-            </div>
-        </header>
-        
-        <!-- Download Button -->
-        <div class="download-section">
-            <a href="app/build/outputs/apk/debug/app-debug.apk" class="download-btn" download>
-                <span class="btn-icon">📱</span>
-                تحميل التطبيق APK
-                <span class="version">الإصدار 1.0</span>
-            </a>
-            <p class="size">حجم الملف: ~8 MB</p>
-        </div>
-        
-        <!-- Contact Section NEW -->
-        <div class="contact-section">
-            <h2>تواصل معنا</h2>
-            <div class="contact-cards">
-                <a href="https://wa.me/967736170052?text=السلام+عليكم%2C+أحتاج+مساعدة+بخصوص+تطبيق+محاسب+اليوسفي" 
-                   class="contact-card whatsapp" 
-                   target="_blank">
-                    <div class="contact-icon">
-                        <i class="fab fa-whatsapp"></i>
-                    </div>
-                    <div class="contact-info">
-                        <h3>واتساب</h3>
-                        <p>+967 736 170 052</p>
-                        <span class="contact-action">انقر للدردشة</span>
-                    </div>
-                </a>
-                
-                <a href="mailto:aso919293@gmail.com?subject=استفسار%20عن%20تطبيق%20محاسب%20اليوسفي&body=السلام%20عليكم%2C%0A%0Aأود%20الاستفسار%20عن..." 
-                   class="contact-card email">
-                    <div class="contact-icon">
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                    <div class="contact-info">
-                        <h3>البريد الإلكتروني</h3>
-                        <p>aso919293@gmail.com</p>
-                        <span class="contact-action">انقر للمراسلة</span>
-                    </div>
-                </a>
-            </div>
-            
-            <!-- Quick Contact Form -->
-            <div class="quick-contact">
-                <h3>أرسل رسالة سريعة</h3>
-                <form id="contactForm" action="https://formspree.io/f/your-form-id" method="POST">
-                    <input type="text" name="name" placeholder="الاسم" required>
-                    <input type="email" name="email" placeholder="البريد الإلكتروني" required>
-                    <textarea name="message" rows="4" placeholder="رسالتك..." required></textarea>
-                    <button type="submit" class="submit-btn">
-                        <i class="fas fa-paper-plane"></i> إرسال
-                    </button>
-                </form>
-            </div>
-        </div>
-        
-        <!-- Features -->
-        <div class="features">
-            <h2>مميزات التطبيق</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">📊</div>
-                    <h3>إدارة المخزون</h3>
-                    <p>تتبع الأصناف والكميات بسهولة مع تنبيهات للمخزون المنخفض</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">📄</div>
-                    <h3>الفواتير</h3>
-                    <p>إنشاء فواتير مبيعات ومشتريات ومرتجعات بسهولة</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">👥</div>
-                    <h3>إدارة العملاء</h3>
-                    <p>تتبع حسابات العملاء والأرصدة والحدود الائتمانية</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">📈</div>
-                    <h3>تقارير متعددة</h3>
-                    <p>تقارير المبيعات والأرباح والخسائر وحركة المخزون</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">☁️</div>
-                    <h3>نسخ احتياطي</h3>
-                    <p>نسخ احتياطي تلقائي على Google Drive والهاتف</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">🔍</div>
-                    <h3>ماسح باركود</h3>
-                    <p>إضافة الأصناف بسرعة باستخدام كاميرا الهاتف</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">📱</div>
-                    <h3>يعمل بدون إنترنت</h3>
-                    <p>استخدم التطبيق في أي وقت بدون الحاجة للإنترنت</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">🆓</div>
-                    <h3>مجاني تماماً</h3>
-                    <p>لا يوجد أي رسوم أو تفعيل، التطبيق مجاني 100%</p>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Screenshots -->
-        <div class="screenshots">
-            <h2>صور من التطبيق</h2>
-            <div class="screenshots-grid">
-                <img src="assets/screenshot1.png" alt="شاشة الرئيسية" class="screenshot">
-                <img src="assets/screenshot2.png" alt="شاشة الفواتير" class="screenshot">
-                <img src="assets/screenshot3.png" alt="شاشة التقارير" class="screenshot">
-            </div>
-        </div>
-        
-        <!-- How to Install -->
-        <div class="install-guide">
-            <h2>طريقة التثبيت</h2>
-            <div class="steps">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <div class="step-text">اضغط على زر "تحميل التطبيق" أعلاه</div>
-                </div>
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <div class="step-text">بعد التحميل، افتح الملف من مدير الملفات</div>
-                </div>
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <div class="step-text">اسمح بتثبيت التطبيقات من مصادر غير معروفة</div>
-                </div>
-                <div class="step">
-                    <div class="step-number">4</div>
-                    <div class="step-text">اضغط على "تثبيت" وانتظر حتى يكتمل</div>
-                </div>
-                <div class="step">
-                    <div class="step-number">5</div>
-                    <div class="step-text">افتح التطبيق وابدأ باستخدامه مجاناً!</div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Footer -->
-        <footer>
-            <p>محاسب اليوسفي - تطبيق محاسبي مجاني</p>
-            <p>جميع الحقوق محفوظة © 2024</p>
-            <div class="social-links">
-                <a href="https://wa.me/967736170052" target="_blank">
-                    <i class="fab fa-whatsapp"></i> واتساب
-                </a>
-                <a href="mailto:aso919293@gmail.com">
-                    <i class="fas fa-envelope"></i> البريد الإلكتروني
-                </a>
-                <a href="https://github.com/YOUR_USERNAME/YoussefInventory" target="_blank">
-                    <i class="fab fa-github"></i> GitHub
-                </a>
-            </div>
-        </footer>
+<div class="container">
+    <div class="header">
+        <h1>📱 نظام النسخ الاحتياطي</h1>
+        <p>Backup & PDF System</p>
     </div>
+
+    <button class="btn-dev" onclick="showDeveloper()">👨‍💻 معلومات المطور</button>
+    <button class="btn-pdf" onclick="generatePDF()">📄 إنشاء تقرير PDF</button>
+    <button class="btn-backup" onclick="createBackup()">💾 نسخ احتياطي</button>
+    <button class="btn-restore" onclick="restoreBackup()">🔄 استعادة نسخة</button>
+
+    <!-- بطاقة معلومات المطور (مخفية في البداية) -->
+    <div id="devCard" class="card hidden">
+        <h3>👨‍💻 معلومات المطور</h3>
+        <div class="dev-info">
+            <p>📛 <strong>الاسم:</strong> Aso919293</p>
+            <p>📧 <strong>البريد:</strong> aso919293@gmail.com</p>
+            <p>📱 <strong>واتساب:</strong> +967736170052</p>
+            <p>🐙 <strong>GitHub:</strong> aso919293-hue</p>
+        </div>
+        <button onclick="closeDevCard()" style="background:#ccc; margin-top:10px;">إغلاق</button>
+    </div>
+
+    <!-- بطاقة التقرير (للطباعة) -->
+    <div id="reportCard" class="card" style="display:none;">
+        <h2 style="color:#2196F3;">📄 تقرير التطبيق</h2>
+        <hr>
+        <p><strong>📅 التاريخ:</strong> <span id="reportDate"></span></p>
+        <p><strong>📱 الجهاز:</strong> <span id="reportDevice"></span></p>
+        <p><strong>🕐 الوقت:</strong> <span id="reportTime"></span></p>
+        <hr>
+        <h3>✨ محتويات التقرير:</h3>
+        <ul>
+            <li>نسخ احتياطي للبيانات</li>
+            <li>إنشاء تقارير PDF</li>
+            <li>استعادة المعلومات</li>
+            <li>حماية البيانات</li>
+        </ul>
+        <hr>
+        <footer>تم الإنشاء بواسطة نظام النسخ الاحتياطي © 2024</footer>
+    </div>
+
+    <footer>الإصدار 2.0</footer>
+</div>
+
+<script>
+    let backupData = null;
     
-    <script>
-        // إحصائيات التحميل
-        document.querySelector('.download-btn')?.addEventListener('click', function() {
-            console.log('تم تحميل التطبيق');
-        });
+    // عرض معلومات المطور
+    function showDeveloper() {
+        document.getElementById('devCard').classList.remove('hidden');
+    }
+    
+    function closeDevCard() {
+        document.getElementById('devCard').classList.add('hidden');
+    }
+    
+    // إنشاء PDF
+    function generatePDF() {
+        // تحديث التاريخ والوقت
+        const now = new Date();
+        document.getElementById('reportDate').innerText = now.toLocaleDateString('ar-EG');
+        document.getElementById('reportTime').innerText = now.toLocaleTimeString('ar-EG');
+        document.getElementById('reportDevice').innerText = navigator.userAgent.split(' ').slice(-2).join(' ');
         
-        // رسالة ترحيب عند فتح الصفحة
-        window.addEventListener('load', function() {
-            console.log('مرحباً بك في موقع محاسب اليوسفي');
-        });
+        const element = document.getElementById('reportCard');
+        element.style.display = 'block';
         
-        // معالجة نموذج الاتصال
-        const contactForm = document.getElementById('contactForm');
-        if (contactForm) {
-            contactForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                alert('شكراً لتواصلك معنا! سنرد عليك قريباً إن شاء الله.');
-                this.reset();
-            });
-        }
-    </script>
+        const opt = {
+            margin: [0.5, 0.5, 0.5, 0.5],
+            filename: 'تقرير_' + now.getFullYear() + '-' + (now.getMonth()+1) + '-' + now.getDate() + '.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2 },
+            jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+        };
+        
+        html2pdf().set(opt).from(element).save().then(() => {
+            element.style.display = 'none';
+            alert('✅ تم إنشاء ملف PDF بنجاح!');
+        }).catch(err => {
+            element.style.display = 'none';
+            alert('❌ حدث خطأ: ' + err.message + '\nجرب استخدام زر الطباعة من القائمة');
+        });
+    }
+    
+    // النسخ الاحتياطي
+    function createBackup() {
+        backupData = {
+            app_name: "نظام النسخ الاحتياطي",
+            version: "2.0",
+            backup_date: new Date().toISOString(),
+            device: navigator.userAgent,
+            settings: {
+                language: "ar",
+                theme: "light"
+            }
+        };
+        
+        const dataStr = JSON.stringify(backupData, null, 2);
+        const blob = new Blob([dataStr], {type: "application/json"});
+        const url = URL.createObjectURL(blob);
+        
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'backup_' + new Date().toISOString().slice(0,19).replace(/:/g, '-') + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        alert('✅ تم إنشاء ملف النسخ الاحتياطي!\nتم حفظه في مجلد التنزيلات');
+    }
+    
+    // استعادة النسخة
+    function restoreBackup() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.json';
+        input.onchange = function(e) {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                try {
+                    const restored = JSON.parse(evt.target.result);
+                    alert('✅ تم استعادة البيانات بنجاح!\n' + 
+                          'التطبيق: ' + restored.app_name + '\n' +
+                          'الإصدار: ' + restored.version + '\n' +
+                          'تاريخ النسخ: ' + restored.backup_date);
+                } catch(err) {
+                    alert('❌ فشل استعادة البيانات: الملف غير صالح');
+                }
+            };
+            reader.readAsText(file);
+        };
+        input.click();
+    }
+    
+    // التحقق من دعم html2pdf
+    if (typeof html2pdf === 'undefined') {
+        console.log('مكتبة html2pdf لم يتم تحميلها، استخدم الطريقة البديلة');
+    }
+</script>
 </body>
 </html>
